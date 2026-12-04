@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Club-Tech · Inscription</title>
+<meta name="description" content="Rejoins le Club-Tech, l'initiative universitaire de l'Université Internationale Brice Clotaire Oligui Nguema. Inscris-toi en ligne.">
+<meta name="theme-color" content="#03030a">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<span id="skip"></span>
+
+<!-- ============ INTRO : le PC qui s'allume ============ -->
+<div class="intro" aria-hidden="true">
+  <div class="intro-glow"></div>
+
+  <div class="pc">
+    <!-- écran -->
+    <div class="monitor">
+      <div class="bezel">
+        <div class="screen">
+          <div class="flash"></div>
+          <div class="boot">
+            <p style="--ch:24;--t:2.6s">&gt; CLUB-TECH BIOS v1.0</p>
+            <p style="--ch:38;--t:3.1s">&gt; Chargement des modules ....... [OK]</p>
+            <p style="--ch:38;--t:3.7s">&gt; Réseau universitaire .......... [OK]</p>
+            <p style="--ch:38;--t:4.3s">&gt; Communauté tech ............... [OK]</p>
+            <p style="--ch:27;--t:4.9s" class="last">&gt; Bienvenue, futur membre</p>
+          </div>
+          <div class="bar"><i></i></div>
+          <div class="logo-on">
+            <img src="assets/logo.png" alt="">
+            <b>CLUB<span>-Tech</span></b>
+            <small>Initiative universitaire</small>
+          </div>
+          <div class="scan"></div>
+        </div>
+      </div>
+      <div class="neck"></div>
+      <div class="foot"></div>
+    </div>
+
+    <!-- tour -->
+    <div class="tower">
+      <div class="slot"></div>
+      <div class="slot s2"></div>
+      <div class="led"></div>
+      <div class="power"><i></i></div>
+    </div>
+
+    <div class="desk"></div>
+  </div>
+
+  <p class="hint"><span>Démarrage du système</span></p>
+  <a class="skip" href="#skip">Passer l'intro →</a>
+</div>
+
+<!-- ============ FOND ANIMÉ ============ -->
+<div class="bg" aria-hidden="true">
+  <div class="stars"></div>
+  <div class="orb o1"></div>
+  <div class="orb o2"></div>
+  <div class="orb o3"></div>
+  <div class="floor">
+    <div class="wave w1"></div>
+    <div class="wave w2"></div>
+    <div class="wave w3"></div>
+  </div>
+  <span class="fl f1">&lt;/&gt;</span>
+  <span class="fl f2">{ }</span>
+  <span class="fl f3">01</span>
+  <span class="fl f4">#</span>
+  <span class="fl f5">AI</span>
+  <span class="fl f6">&gt;_</span>
+</div>
+
+<!-- ============ SITE ============ -->
+<header class="top">
+  <a class="brand" href="#inscription">
+    <img src="assets/logo.png" alt="Logo Club-Tech">
+    <span>CLUB<em>-Tech</em></span>
+  </a>
+  <nav>
+    <a href="#pourquoi">Pourquoi</a>
+    <a href="#poles">Pôles</a>
+    <a href="#etapes">Étapes</a>
+    <a class="pill-cta" href="#inscription">S'inscrire</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO + FORMULAIRE -->
+  <section class="hero" id="inscription">
+    <div class="hero-text">
+      <span class="eyebrow"><i></i> Inscriptions ouvertes · Mandat 2026 — 2027</span>
+      <h1>
+        Rejoins le <span class="grad">Club-Tech</span><br>
+        et construis le
+        <span class="rot"><ul>
+          <li>futur.</li><li>code.</li><li>réseau.</li><li>talent.</li><li>futur.</li>
+        </ul></span>
+      </h1>
+      <p class="lead">
+        Une initiative universitaire pour apprendre, créer et partager autour de la technologie :
+        réseaux, cybersécurité, développement, IA et plus encore.
+      </p>
+
+      <div class="uni">
+        <div class="uni-img"><img src="assets/campus.jpg" alt="Entrée de l'Université Internationale Brice Clotaire Oligui Nguema"></div>
+        <div>
+          <strong>Université Internationale</strong>
+          <span>Brice Clotaire Oligui Nguema · CADEST Gabon</span>
+        </div>
+      </div>
+
+      <a class="scroll" href="#pourquoi" aria-label="Découvrir"><i></i></a>
+    </div>
+
+    <!-- Carte en verre (inspirée du modèle) -->
+    <div class="card-wrap">
+      <form class="card" id="inscription-form" action="#" method="post">
+        <div class="notch" aria-hidden="true"><i></i></div>
+        <div class="notch mini" aria-hidden="true"><i></i></div>
+
+        <h2>Inscris-toi</h2>
+        <p class="sub">Remplis ce formulaire pour devenir membre du club. Les champs marqués <b>*</b> sont obligatoires.</p>
+
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div class="row">
+          <div class="field">
+            <label for="prenom">Prénom *</label>
+            <input id="prenom" name="prenom" type="text" placeholder="ex: Cyria Frédérique" required autocomplete="given-name">
+          </div>
+          <div class="field">
+            <label for="nom">Nom *</label>
+            <input id="nom" name="nom" type="text" placeholder="ex: MOUELE" required autocomplete="family-name">
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="tel">Téléphone (WhatsApp)</label>
+            <input id="tel" name="telephone" type="tel" placeholder="ex: 062228740" pattern="[0-9+ ]{8,16}" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="mail">Adresse e-mail</label>
+            <input id="mail" name="email" type="email" placeholder="ex: contact@exemple.com" autocomplete="email">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="filiere">Section / Filière</label>
+          <input id="filiere" name="filiere" type="text" placeholder="ex: Réseaux / Cybersécurité">
+        </div>
+
+        <div class="field">
+          <label for="photo">Ta photo *</label>
+          <div class="photo">
+            <div class="cam" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/></svg>
+            </div>
+            <div class="photo-in">
+              <input id="photo" name="photo" type="file" accept="image/png,image/jpeg,image/webp" required>
+              <small>JPG, PNG ou WebP · visage bien visible · 5 Mo max</small>
+              <em class="ok">✓ Photo ajoutée</em>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"><span>Niveau</span></div>
+
+        <div class="choices levels">
+          <label><input type="radio" name="niveau" value="L1"><span>L1</span></label>
+          <label><input type="radio" name="niveau" value="L2"><span>L2</span></label>
+          <label><input type="radio" name="niveau" value="L3"><span>L3</span></label>
+          <label><input type="radio" name="niveau" value="M1"><span>M1</span></label>
+          <label><input type="radio" name="niveau" value="M2"><span>M2</span></label>
+        </div>
+
+        <div class="divider"><span>Pôles qui t'intéressent</span></div>
+
+        <div class="choices">
+          <label><input type="checkbox" name="pole" value="Réseaux"><span>Réseaux</span></label>
+          <label><input type="checkbox" name="pole" value="Cybersécurité"><span>Cybersécurité</span></label>
+          <label><input type="checkbox" name="pole" value="Développement"><span>Développement</span></label>
+          <label><input type="checkbox" name="pole" value="IA"><span>IA</span></label>
+          <label><input type="checkbox" name="pole" value="Design"><span>Design</span></label>
+          <label><input type="checkbox" name="pole" value="Robotique"><span>Robotique</span></label>
+        </div>
+
+        <label class="consent">
+          <input type="checkbox" name="accord" required>
+          <span class="box"></span>
+          <span>J'accepte que mes informations soient utilisées par le Club-Tech pour mon adhésion.</span>
+        </label>
+
+        <button class="submit" type="submit">
+          <span class="lbl">Rejoindre le Club-Tech</span>
+          <i class="spin" aria-hidden="true"></i>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <button class="reset" type="reset">Réinitialiser</button>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+
+        <div class="done" id="done" hidden>
+          <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h3>Bienvenue au Club-Tech, <span id="done-name"></span> !</h3>
+          <p>Ton inscription est bien enregistrée. Le bureau te contactera très bientôt.</p>
+          <button type="button" class="submit" id="again"><span>Nouvelle inscription</span></button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- POURQUOI -->
+  <section class="section" id="pourquoi">
+    <div class="head reveal">
+      <span class="tag">Pourquoi nous rejoindre</span>
+      <h2>Apprendre ensemble, <span class="grad">aller plus loin</span></h2>
+    </div>
+
+    <div class="grid4">
+      <article class="gcard reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
+        <h3>Ateliers pratiques</h3>
+        <p>Des sessions concrètes pour manipuler, tester et progresser à ton rythme.</p>
+      </article>
+      <article class="gcard reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.4.3 4 2.2 4 4.8"/></svg></div>
+        <h3>Projets en équipe</h3>
+        <p>Monte des projets avec d'autres étudiants et apprends à travailler en groupe.</p>
+      </article>
+      <article class="gcard reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c4 2 6 6 5 11l-5 3-5-3c-1-5 1-9 5-11z"/><circle cx="12" cy="10" r="1.8"/><path d="M7 17l-3 4 4-1M17 17l3 4-4-1"/></svg></div>
+        <h3>Entraide &amp; mentorat</h3>
+        <p>Les plus avancés accompagnent les débutants : personne n'est laissé de côté.</p>
+      </article>
+      <article class="gcard reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.3 5.7L20 9.3l-4.3 3.9L17 19l-5-3-5 3 1.3-5.8L4 9.3l5.7-.6z"/></svg></div>
+        <h3>Événements &amp; réseau</h3>
+        <p>Rencontres, conférences et concours pour te faire connaître et grandir.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- PÔLES (bandeau défilant) -->
+  <section class="section slim" id="poles">
+    <div class="head reveal">
+      <span class="tag">Nos pôles</span>
+      <h2>Trouve ton <span class="grad">domaine</span></h2>
+    </div>
+    <div class="marquee reveal">
+      <div class="track">
+        <span>Réseaux</span><span>Cybersécurité</span><span>Développement web</span><span>Intelligence artificielle</span><span>Design UI/UX</span><span>Robotique</span><span>Bases de données</span><span>Cloud</span>
+        <span>Réseaux</span><span>Cybersécurité</span><span>Développement web</span><span>Intelligence artificielle</span><span>Design UI/UX</span><span>Robotique</span><span>Bases de données</span><span>Cloud</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÉTAPES -->
+  <section class="section" id="etapes">
+    <div class="head reveal">
+      <span class="tag">En 3 étapes</span>
+      <h2>Devenir membre, <span class="grad">c'est simple</span></h2>
+    </div>
+    <ol class="steps">
+      <li class="reveal"><b>1</b><h3>Remplis le formulaire</h3><p>Tes informations et les pôles qui te plaisent.</p></li>
+      <li class="reveal"><b>2</b><h3>Validation du bureau</h3><p>Le bureau exécutif enregistre ton adhésion.</p></li>
+      <li class="reveal"><b>3</b><h3>Bienvenue au club</h3><p>Tu rejoins la communauté et tes premiers ateliers.</p></li>
+    </ol>
+    <div class="cta reveal">
+      <a class="submit big" href="#inscription"><span>Je m'inscris maintenant</span>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img src="assets/logo.png" alt="">
+  <p><b>CLUB<em>-Tech</em></b> · Initiative universitaire</p>
+  <small>Université Internationale Brice Clotaire Oligui Nguema · CADEST Gabon</small>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
