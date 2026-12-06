@@ -18,16 +18,41 @@
     return h;
   };
 
+  // Charge l'image : méthode moderne, sinon méthode compatible (anciens iPhone / Android)
+  function loadImage(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('img')); };
+      img.src = url;
+    });
+  }
+
   // Réduit la photo (max 900 px, JPEG) pour économiser la place gratuite
   async function compress(file) {
     try {
-      const bmp = await createImageBitmap(file);
-      const s = Math.min(1, 900 / Math.max(bmp.width, bmp.height));
+      let src;
+      try { src = window.createImageBitmap ? await createImageBitmap(file) : await loadImage(file); }
+      catch { src = await loadImage(file); }
+      const w = src.width || src.naturalWidth, h = src.height || src.naturalHeight;
+      const s = Math.min(1, 900 / Math.max(w, h));
       const c = document.createElement('canvas');
-      c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
-      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
-      return await new Promise(r => c.toBlob(r, 'image/jpeg', 0.82));
-    } catch { return null; }
+      c.width = Math.round(w * s); c.height = Math.round(h * s);
+      c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+      const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.82));
+      if (blob) return blob;
+    } catch (e) { /* on essaie la photo d'origine ci-dessous */ }
+    // dernier recours : photo d'origine si c'est un JPEG assez léger
+    return (file.type === 'image/jpeg' && file.size < 2 * 1024 * 1024) ? file : null;
+  }
+
+  // fetch avec délai maximum (réseaux lents)
+  async function timedFetch(url, opts, ms = 45000) {
+    const ctl = window.AbortController ? new AbortController() : null;
+    const timer = ctl ? setTimeout(() => ctl.abort(), ms) : null;
+    try { return await fetch(url, ctl ? { ...opts, signal: ctl.signal } : opts); }
+    finally { if (timer) clearTimeout(timer); }
   }
 
   form.addEventListener('submit', async (e) => {
@@ -35,7 +60,7 @@
     if (form.website.value) return;                       // robot détecté
     if (!configured) return say("Le site n'est pas encore connecté à la base de données (voir config.js).", 'err');
 
-    const file = form.photo.files[0];
+    const file = form.photo.files && form.photo.files[0];
     if (!file) return say('Ajoute ta photo.', 'err');
     if (file.size > MAX_MB * 1024 * 1024) return say(`La photo est trop lourde (max ${MAX_MB} Mo).`, 'err');
 
@@ -43,10 +68,10 @@
     try {
       const blob = await compress(file);
       if (!blob) throw new Error('photo');
-      const path = (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2)) + '.jpg';
+      const path = (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2)) + '.jpg';
 
       // 1) la photo
-      let r = await fetch(`${cfg.SUPABASE_URL}/storage/v1/object/${cfg.BUCKET}/${path}`, {
+      let r = await timedFetch(`${cfg.SUPABASE_URL}/storage/v1/object/${cfg.BUCKET}/${path}`, {
         method: 'POST', headers: headers({ 'Content-Type': 'image/jpeg', 'x-upsert': 'false' }), body: blob
       });
       if (!r.ok) throw new Error('storage ' + r.status);
@@ -60,7 +85,7 @@
         poles: [...form.querySelectorAll('input[name=pole]:checked')].map(i => i.value).join(', ') || null,
         photo_path: path
       };
-      r = await fetch(`${cfg.SUPABASE_URL}/rest/v1/${cfg.TABLE}`, {
+      r = await timedFetch(`${cfg.SUPABASE_URL}/rest/v1/${cfg.TABLE}`, {
         method: 'POST', headers: headers({ 'Content-Type': 'application/json', Prefer: 'return=minimal' }), body: JSON.stringify(row)
       });
       if (!r.ok) throw new Error('table ' + r.status);
