@@ -93,7 +93,7 @@
   </a>
   <nav>
     <a href="#pourquoi">Pourquoi</a>
-    <a href="#poles">Pôles</a>
+    <a href="#poles">Domaines</a>
     <a href="#etapes">Étapes</a>
     <a class="pill-cta" href="#inscription">S'inscrire</a>
   </nav>
@@ -139,6 +139,19 @@
 
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 
+        <div class="field">
+          <span class="flabel" id="type-label">Tu t'inscris comme</span>
+          <div class="choices big" role="radiogroup" aria-labelledby="type-label">
+            <label><input type="radio" name="type" value="club" checked><span>Membre du club</span></label>
+            <label><input type="radio" name="type" value="bureau"><span>Membre du bureau</span></label>
+          </div>
+        </div>
+
+        <div class="field role-field" id="role-field" hidden>
+          <label for="role">Ta fonction au bureau *</label>
+          <input id="role" name="role" type="text" maxlength="80" placeholder="ex: Président, Secrétaire, Trésorier…">
+        </div>
+
         <div class="row">
           <div class="field">
             <label for="prenom">Prénom *</label>
@@ -162,8 +175,11 @@
         </div>
 
         <div class="field">
-          <label for="filiere">Section / Filière</label>
-          <input id="filiere" name="filiere" type="text" placeholder="ex: Réseaux / Cybersécurité">
+          <span class="flabel" id="pole-label">Pôle *</span>
+          <div class="choices big" role="radiogroup" aria-labelledby="pole-label">
+            <label><input type="radio" name="filiere" value="Management" required><span>Management</span></label>
+            <label><input type="radio" name="filiere" value="Technologie"><span>Technologie</span></label>
+          </div>
         </div>
 
         <div class="field">
@@ -174,7 +190,7 @@
             </div>
             <div class="photo-in">
               <input id="photo" name="photo" type="file" accept="image/png,image/jpeg,image/webp" required>
-              <small>JPG, PNG ou WebP · visage bien visible · 5 Mo max</small>
+              <small>Elle apparaîtra sur ta carte de membre · visage bien visible · JPG, PNG ou WebP · 5 Mo max</small>
               <em class="ok">✓ Photo ajoutée</em>
             </div>
           </div>
@@ -190,7 +206,7 @@
           <label><input type="radio" name="niveau" value="M2"><span>M2</span></label>
         </div>
 
-        <div class="divider"><span>Pôles qui t'intéressent</span></div>
+        <div class="divider"><span>Ce que tu veux apprendre</span></div>
 
         <div class="choices">
           <label><input type="checkbox" name="pole" value="Réseaux"><span>Réseaux</span></label>
@@ -199,6 +215,7 @@
           <label><input type="checkbox" name="pole" value="IA"><span>IA</span></label>
           <label><input type="checkbox" name="pole" value="Design"><span>Design</span></label>
           <label><input type="checkbox" name="pole" value="Robotique"><span>Robotique</span></label>
+          <label><input type="checkbox" name="pole" value="Bureautique"><span>Bureautique</span></label>
         </div>
 
         <label class="consent">
@@ -218,7 +235,7 @@
         <div class="done" id="done" hidden>
           <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
           <h3>Bienvenue au Club-Tech, <span id="done-name"></span> !</h3>
-          <p>Ton inscription est bien enregistrée. Le bureau te contactera très bientôt.</p>
+          <p id="done-msg">Ton inscription est bien enregistrée. Le bureau te contactera très bientôt.</p>
           <button type="button" class="submit" id="again"><span>Nouvelle inscription</span></button>
         </div>
       </form>
@@ -259,13 +276,13 @@
   <!-- PÔLES (bandeau défilant) -->
   <section class="section slim" id="poles">
     <div class="head reveal">
-      <span class="tag">Nos pôles</span>
+      <span class="tag">Nos domaines</span>
       <h2>Trouve ton <span class="grad">domaine</span></h2>
     </div>
     <div class="marquee reveal">
       <div class="track">
-        <span>Réseaux</span><span>Cybersécurité</span><span>Développement web</span><span>Intelligence artificielle</span><span>Design UI/UX</span><span>Robotique</span><span>Bases de données</span><span>Cloud</span>
-        <span>Réseaux</span><span>Cybersécurité</span><span>Développement web</span><span>Intelligence artificielle</span><span>Design UI/UX</span><span>Robotique</span><span>Bases de données</span><span>Cloud</span>
+        <span>Réseaux</span><span>Cybersécurité</span><span>Développement web</span><span>Intelligence artificielle</span><span>Design UI/UX</span><span>Robotique</span><span>Bureautique</span><span>Bases de données</span><span>Cloud</span>
+        <span>Réseaux</span><span>Cybersécurité</span><span>Développement web</span><span>Intelligence artificielle</span><span>Design UI/UX</span><span>Robotique</span><span>Bureautique</span><span>Bases de données</span><span>Cloud</span>
       </div>
     </div>
   </section>

@@ -6,6 +6,12 @@
   const done = document.getElementById('done');
   const btn = form.querySelector('button[type=submit]');
   const MAX_MB = 5;
+  const roleField = document.getElementById('role-field');
+  const roleInput = document.getElementById('role');
+  const isBureau = () => (form.querySelector('input[name=type]:checked') || {}).value === 'bureau';
+  const syncType = () => { const b = isBureau(); roleField.hidden = !b; roleInput.required = b; if (!b) roleInput.value = ''; };
+  form.querySelectorAll('input[name=type]').forEach(i => i.addEventListener('change', syncType));
+  form.addEventListener('reset', () => setTimeout(syncType, 0));
 
   const configured = cfg.SUPABASE_URL && cfg.SUPABASE_KEY &&
     !cfg.SUPABASE_URL.startsWith('COLLE_') && !cfg.SUPABASE_KEY.startsWith('COLLE_');
@@ -62,6 +68,7 @@
 
     const file = form.photo.files && form.photo.files[0];
     if (!file) return say('Ajoute ta photo.', 'err');
+    if (!form.querySelector('input[name=filiere]:checked')) return say('Choisis ton pôle : Management ou Technologie.', 'err');
     if (file.size > MAX_MB * 1024 * 1024) return say(`La photo est trop lourde (max ${MAX_MB} Mo).`, 'err');
 
     form.classList.add('sending'); btn.disabled = true; say('Envoi en cours…', 'info');
@@ -80,11 +87,12 @@
       const v = n => (form[n].value || '').trim();
       const row = {
         prenom: v('prenom'), nom: v('nom'), telephone: v('telephone') || null, email: v('email') || null,
-        filiere: v('filiere') || null,
+        filiere: (form.querySelector('input[name=filiere]:checked') || {}).value || null,
         niveau: (form.querySelector('input[name=niveau]:checked') || {}).value || null,
         poles: [...form.querySelectorAll('input[name=pole]:checked')].map(i => i.value).join(', ') || null,
         photo_path: path
       };
+      if (isBureau()) { row.bureau = true; row.role = v('role') || null; }   // ajoutés seulement pour le bureau
       r = await timedFetch(`${cfg.SUPABASE_URL}/rest/v1/${cfg.TABLE}`, {
         method: 'POST', headers: headers({ 'Content-Type': 'application/json', Prefer: 'return=minimal' }), body: JSON.stringify(row)
       });
@@ -92,6 +100,9 @@
 
       say('');
       document.getElementById('done-name').textContent = row.prenom;
+      document.getElementById('done-msg').textContent = row.bureau
+        ? 'Ton inscription comme membre du bureau est bien enregistrée. Elle sera confirmée par le bureau.'
+        : 'Ton inscription est bien enregistrée. Le bureau te contactera très bientôt.';
       done.hidden = false; form.classList.add('is-done');
     } catch (err) {
       say(err.message === 'photo'
